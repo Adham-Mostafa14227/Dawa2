@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دواء - صيدليات أسيوط </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body>
+    <nav dir="rtl">
+        <span class="SiteTitle" data-i18n="SiteTitle">
+            <a class="BrandLogo" aria-label="Dawa2 - دواء">
+
+                <svg class="BrandIcon" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="LogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#14B8A6" />
+                            <stop offset="100%" stop-color="#0F766E" />
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M50 4
+                        C27 4 10 22 10 44
+                        C10 70 50 96 50 96
+                        S90 70 90 44
+                        C90 22 73 4 50 4Z" fill="url(#LogoGradient)" />
+
+                    <g transform="rotate(-90 69 69)">
+
+                        <rect x="70" y="40" width="46" height="22" rx="11" fill="#FFF" stroke="#FFF" stroke-width="2" />
+
+                        <path d="M69 59 H57
+                            A10 10 0 0 0 57 79
+                            H69 Z" fill="#14B8A6" transform="translate(24 -18)" />
+
+                    </g>
+
+                </svg>
+            </a>
+        </span>
+
+        <div class="Links">
+            <a href="#Home" class="Link Active" aria-current="page" data-i18n="HomeLink">
+                <i class="fa-solid fa-house"></i>
+                <span class="LinkText">الرئيسية</span>
+            </a>
+            <a href="#Pharmacies" class="Link" data-i18n="AllPharmaciesLink">
+                <i class="fa-solid fa-store"></i>
+                <span class="LinkText"> الصيدليات</span>
+            </a>
+
+            <a href="#Emergency" class="Link" data-i18n="EmergencyLink">
+                <i class="fa-solid fa-kit-medical"></i>
+                <span class="LinkText">الطوارئ</span>
+            </a>
+            <a href="#About" class="Link" data-i18n="AboutLink">
+                <i class="fa-solid fa-circle-info"></i>
+                <span class="LinkText">عن دواء</span>
+            </a>
+        </div>
+
+        <div class="Buttons">
+            <button type="button" class="LangToggle" id="LangToggle">AR | EN</button>
+            <button type="button" class="InstallApp" id="InstallAppBtn" data-i18n="InstallApp">تحميل التطبيق</button>
+        </div>
+    </nav>
+
+    <main id="Home">
+
+        <section class="AdsSection" id="AdsBar" aria-label="إعلانات وعروض">
+            <div class="AdsHeader">
+                <span class="AdsBadge" data-i18n="AdLabel">إعلان | Ad</span>
+            </div>
+
+            <div class="AdsTrack" id="AdsTrack">
+                <article class="AdCard">
+                    <div class="AdIcon">
+                        <i class="fa-solid fa-baby"></i>
+                    </div>
+                    <div class="AdContent">
+                        <strong data-i18n="AdBabyTitle">خصم 20% على مستلزمات العناية بالأطفال</strong>
+                        <span data-i18n="AdBabySub">20% Off Baby Care in Assiut Pharmacies</span>
+                    </div>
+                </article>
+
+                <article class="AdCard">
+                    <div class="AdIcon">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <div class="AdContent">
+                        <strong data-i18n="AdDeliveryTitle">توصيل مجاني طوال الليل للطلبات الطارئة</strong>
+                        <span data-i18n="AdDeliverySub">Free Night Delivery</span>
+                    </div>
+                </article>
+
+                <article class="AdCard">
+                    <div class="AdIcon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="AdContent">
+                        <strong data-i18n="AdDevicesTitle">عرض خاص على أجهزة قياس الضغط والسكر</strong>
+                        <span data-i18n="AdDevicesSub">Special Offer on Health Devices</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="HeroSection" dir="rtl">
+            <div class="HeroDoodles" aria-hidden="true">
+
+                <span class="HeroDoodle HeroDoodlePill1">
+                    <svg viewBox="0 0 64 32" fill="none">
+                        <rect x="3" y="3" width="58" height="26" rx="13" stroke="currentColor" stroke-width="2.4" />
+                        <line x1="32" y1="3" x2="32" y2="29" stroke="currentColor" stroke-width="2.2" />
+                    </svg>
+                </span>
+
+                <span class="HeroDoodle HeroDoodleCrescent2">
+                    <svg viewBox="0 0 56 56" fill="none">
+                        <path d="M36 6
+                     A23 25 0 1 0 36 50
+                     A19 19 0 1 1 36 6Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </span>
+
+                <span class="HeroDoodle HeroDoodleBottle1">
+                    <svg viewBox="0 0 44 60" fill="none">
+                        <rect x="13" y="4" width="18" height="8" rx="2" stroke="currentColor" stroke-width="2.2" />
+                        <rect x="8" y="14" width="28" height="42" rx="6" stroke="currentColor" stroke-width="2.4" />
+                        <line x1="14" y1="31" x2="30" y2="31" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </span>
+
+                <span class="HeroDoodle HeroDoodleCapsule1">
+                    <svg viewBox="0 0 56 56" fill="none">
+                        <g transform="rotate(-38 28 28)">
+                            <rect x="10" y="18" width="36" height="20" rx="10" stroke="currentColor"
+                                stroke-width="2.4" />
+                            <path d="M28 18V38" stroke="currentColor" stroke-width="2.2" />
+                        </g>
+                    </svg>
+                </span>
+
+                <span class="HeroDoodle HeroDoodleCrescent1">
+                    <svg viewBox="0 0 56 56" fill="none">
+                        <path d="M20 6
+                     A23 25 0 1 1 20 50
+                     A19 19 0 1 0 20 6Z" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </span>
+
+                <span class="HeroDoodle HeroDoodlePill2">
+                    <svg viewBox="0 0 52 52" fill="none">
+                        <circle cx="26" cy="26" r="17" stroke="currentColor" stroke-width="2.3" />
+                        <line x1="14" y1="26" x2="38" y2="26" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </span>
+
+            </div>
+            <div class="HeroBox">
+                <h1 class="HeroTitle" data-i18n="HeroTitle"> دواء - دليلك لأقرب صيدلية في أسيوط</h1>
+                <p class="HeroSubtitle" data-i18n="HeroSubtitle">Your Guide to Nearest Pharmacy in Assiut</p>
+
+                <form class="HeroSearchForm" id="PharmacySearchForm" role="search">
+                    <input type="search" class="HeroSearchInput" id="PharmacySearchInput"
+                        placeholder="ابحث باسم الصيدلية أو الشارع أو المنطقة..."
+                        data-i18n-placeholder="SearchPlaceholder" autocomplete="off" />
+                    <button type="submit" class="HeroSearchBtn" id="PharmacySearchBtn" aria-label="بحث">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <section class="PharmaciesSection" id="Pharmacies" dir="rtl" aria-label="الصيدليات النشطة في أسيوط">
+        <div class="PharmaciesHeader">
+            <div>
+                <h2 class="PharmaciesTitle" data-i18n="PharmaciesTitle">الصيدليات النشطة في مدينة أسيوط</h2>
+                <p class="PharmaciesSubtitle" data-i18n="PharmaciesSubtitle">Active Pharmacies in Assiut</p>
+            </div>
+            <span class="PharmaciesCount" id="PharmaciesCount" aria-live="polite">0</span>
+        </div>
+
+        <div class="PharmaciesGrid" id="PharmaciesGrid"></div>
+        <p class="PharmaciesEmpty" id="PharmaciesEmpty" hidden data-i18n="NoPharmaciesFound">
+            لا توجد صيدليات مطابقة للبحث أو الفلتر الحالي.
+        </p>
+    </section>
+
+    <section class="EmergencySection" id="Emergency" dir="rtl" aria-label="أرقام الطوارئ والإسعافات في أسيوط">
+        <div class="EmergencyHeader">
+            <div>
+                <h2 class="EmergencyTitle" data-i18n="EmergencyTitle">أرقام الطوارئ والخدمات العاجلة</h2>
+                <p class="EmergencySubtitle" data-i18n="EmergencySubtitle">Emergency Numbers & Urgent Care</p>
+            </div>
+            <span class="EmergencyBadge" data-i18n="Emergency24">متاح 24 ساعة</span>
+        </div>
+
+        <div class="EmergencyGrid">
+            <article class="EmergencyCard">
+                <div class="EmergencyIcon EmergencyIconPrimary">
+                    <i class="fa-solid fa-truck-medical"></i>
+                </div>
+                <div class="EmergencyInfo">
+                    <h3 class="EmergencyCardTitle">الإسعاف المصري</h3>
+                    <p class="EmergencyCardDesc">للحالات الطبية الطارئة ونقل المرضى على مدار الساعة</p>
+                    <a href="tel:123" class="EmergencyCallBtn">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>اتصال سريع: 123</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="EmergencyCard">
+                <div class="EmergencyIcon EmergencyIconPrimary">
+                    <i class="fa-solid fa-hospital"></i>
+                </div>
+                <div class="EmergencyInfo">
+                    <h3 class="EmergencyCardTitle">طوارئ وزارة الصحة</h3>
+                    <p class="EmergencyCardDesc">الخط الساخن للاستفسارات الطبية والشكاوى العاجلة</p>
+                    <a href="tel:105" class="EmergencyCallBtn">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>اتصال: 105</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="EmergencyCard">
+                <div class="EmergencyIcon EmergencyIconPrimary">
+                    <i class="fa-solid fa-fire-extinguisher"></i>
+                </div>
+                <div class="EmergencyInfo">
+                    <h3 class="EmergencyCardTitle">الحماية المدنية (المطافئ)</h3>
+                    <p class="EmergencyCardDesc">للبلاغات العاجلة والحرائق وحالات الإنقاذ</p>
+                    <a href="tel:180" class="EmergencyCallBtn">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>اتصال: 180</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="EmergencyCard">
+                <div class="EmergencyIcon EmergencyIconPrimary">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div class="EmergencyInfo">
+                    <h3 class="EmergencyCardTitle">شرطة النجدة</h3>
+                    <p class="EmergencyCardDesc">المساعدة الأمنية الفورية والطوارئ العامة</p>
+                    <a href="tel:122" class="EmergencyCallBtn">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>اتصال: 122</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+
+        <div class="EmergencyNote">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <p>في الحالات الحرجة يُنصح بالاتصال المباشر برقم الإسعاف <strong>123</strong> أو التوجه لأقرب مستشفى طوارئ
+                فوراً (مثل مستشفى أسيوط الجامعي للطوارئ).</p>
+        </div>
+    </section>
+
+    <section class="AboutSection" id="About" dir="rtl" aria-label="عن منصة دواء">
+        <div class="AboutContainer">
+            <div class="AboutIntro">
+                <h2 class="AboutTitle" data-i18n="AboutTitle">عن منصة دواء</h2>
+                <p class="AboutSubtitle" data-i18n="AboutSubtitle">About Dawa2 Directory</p>
+                <p class="AboutDescription">
+                    دليل إلكتروني مبسط وسريع يهدف لمساعدة أهالي مدينة أسيوط في الوصول إلى أقرب صيدلية بسهولة،
+                    مع توفير أرقام الهواتف والواتساب وروابط خرائط جوجل وحالة التوصيل المنزلي في مكان واحد بدون تعقيد.
+                </p>
+            </div>
+
+            <div class="AboutFeaturesGrid">
+                <article class="AboutFeatureCard">
+                    <div class="AboutFeatureIcon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="AboutFeatureTitle">وصول سريع ومباشر</h3>
+                    <p class="AboutFeatureText">ابحث باسم الصيدلية أو الشارع أو المنطقة واعرف الرقم واللوكيشن في ثوانٍ.
+                    </p>
+                </article>
+
+                <article class="AboutFeatureCard">
+                    <div class="AboutFeatureIcon">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="AboutFeatureTitle">مواقع دقيقة على الخريطة</h3>
+                    <p class="AboutFeatureText">كل صيدلية مرفق معها رابط مباشر لخرائط جوجل عشان توصّل لها بسهولة.</p>
+                </article>
+
+                <article class="AboutFeatureCard">
+                    <div class="AboutFeatureIcon">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </div>
+                    <h3 class="AboutFeatureTitle">حالة التوصيل المنزلي</h3>
+                    <p class="AboutFeatureText">وضوح كامل إذا كانت الصيدلية توفر خدمة الدليفري للبيت أم لا.</p>
+                </article>
+            </div>
+
+            <a href="https://portifolio-adham-6156.vercel.app/Portifolio.Html" target="_blank" class="Developer">
+                <img src="Developer-Image.png" alt="Developer">
+                أدهم مصطفى عمر
+            </a>
+
+            <footer class="SiteFooter">
+                <p>© 2026 دواء — جميع الحقوق محفوظة</p>
+            </footer>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1329 @@
+:root {
+	--PrimaryColor: #0F766E;
+	--PrimaryDark: #115E59;
+	--PrimaryLight: #14b8A6;
+	--PrimarySoft: #F0FDFA;
+	--AccentColor: #0D9488;
+	--BackgroundColor: #F8FaFc;
+	--SurfaceColor: #FFF;
+	--SurfaceMuted: #F1F5F9;
+	--TextPrimary: #0F172a;
+	--TextSecondary: #475569;
+	--TextMuted: #64748B;
+	--TextOnPrimary: #FFF;
+	--BorderColor: #CBD5E1;
+	--BorderLight: #e2E8F0;
+	--SuccessColor: #15803D;
+	--SuccessSoft: #DcFCE7;
+	--WarningColor: #B45309;
+	--WarningSoft: #FeF3C7;
+	--DangerColor: #B91C1C;
+	--DangerSoft: #FEE2E2;
+	--ShadowSm: 0 2px 8px rgba(15, 23, 42, 0.06);
+	--ShadowMd: 0 8px 24px rgba(15, 23, 42, 0.1);
+	--ShadowHero: 0 14px 34px rgba(15, 118, 110, 0.22);
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	padding: 82px 0 0;
+	margin: 0;
+	min-height: 300dvh;
+	width: 100%;
+	background: var(--BackgroundColor);
+	overflow-x: clip;
+}
+
+nav {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 100;
+	width: 100%;
+	max-height: 80px;
+	background-color: var(--SurfaceColor);
+	box-shadow: var(--ShadowSm);
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	padding: 10px;
+	user-select: none;
+	overflow: hidden;
+}
+
+nav>span {
+	flex: 1;
+	transform: scale(0.8) translateX(-10px) translateY(-5px);
+	cursor: pointer;
+	height: 50px;
+}
+
+nav>span::after {
+	content: "دواء";
+	display: inline-block;
+	font-size: 2.25rem;
+	font-weight: 800;
+	font-family: sans-serif;
+	font-style: oblique;
+	background: linear-gradient(to right, #14B8A6, #10998e);
+	background-clip: text;
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	transform: translateY(-70px);
+	opacity: 1;
+	transition: opacity 0.5s, transform 0.5s;
+	transition-delay: 0.2s;
+}
+
+nav>span:hover::after {
+	opacity: 0;
+	transition-delay: 0.3s;
+}
+
+nav>span svg {
+	opacity: 0;
+	transform: scale(1);
+	transition: opacity 0.5s ease, transform 0.2s;
+}
+
+nav>span:hover svg {
+	opacity: 1;
+	transition-delay: 0.5s;
+}
+
+.Links {
+	flex: 18;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+}
+
+.Links a {
+	display: flex;
+	flex-direction: column;
+	text-align: center;
+	align-items: center;
+	text-decoration: none;
+	gap: 10px;
+	font-size: 0.9rem;
+	font-family: Arial, Helvetica, sans-serif;
+	font-weight: 600;
+	color: transparent;
+	transition: 0.2s;
+	height: 50px;
+	width: 80px;
+	transform: translateY(-10px);
+}
+
+.Links a i {
+	font-size: 1.5rem;
+	color: var(--PrimaryColor);
+	transform: translateY(20px);
+	transition: 0.2s;
+}
+
+.Links a:hover i {
+	color: var(--PrimaryLight);
+	transform: translateY(0);
+}
+
+.Links a:hover {
+	color: var(--PrimaryLight);
+	transition: 0.5s;
+}
+
+.Link.Active,
+.Link[aria-current="page"] {
+	background-color: var(--PrimaryColor);
+	box-shadow: var(--ShadowSm);
+	transform: translateY(0px);
+	border-radius: 10px;
+}
+
+.Link.Active i,
+.Link[aria-current="page"] i {
+	color: var(--TextOnPrimary);
+	transform: translateY(10px);
+}
+
+.Link.Active:hover {
+	color: transparent;
+	transform: scale(1.08);
+}
+
+.Link.Active:hover i {
+	color: var(--TextOnPrimary);
+	transform: translateY(10px);
+	box-shadow: var(--ShadowHero);
+}
+
+.Buttons {
+	flex: 1;
+	visibility: hidden;
+}
+
+#Home {
+	padding-top: 5px;
+}
+
+.AdsSection {
+	max-width: 1180px;
+	margin: 1rem auto;
+	padding: 0.75rem 1rem;
+	background-color: var(--SurfaceColor);
+	border: 1px solid var(--BorderLight);
+	border-radius: 16px;
+	box-shadow: var(--ShadowSm);
+}
+
+.AdsHeader {
+	display: flex;
+	justify-content: flex-start;
+	margin-bottom: 0.5rem;
+}
+
+.AdsBadge {
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: var(--TextMuted);
+	background-color: var(--SurfaceMuted);
+	padding: 0.15rem 0.55rem;
+	border-radius: 999px;
+}
+
+.AdsTrack {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+
+.AdCard {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.7rem 0.85rem;
+	border-radius: 12px;
+	background-color: var(--PrimarySoft);
+	border: 1px solid rgba(15, 118, 110, 0.16);
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.AdCard.Active {
+	border-color: var(--PrimaryColor);
+	box-shadow: var(--ShadowSm);
+}
+
+.AdIcon {
+	flex: 0 0 42px;
+	height: 42px;
+	border-radius: 10px;
+	background-color: var(--PrimaryColor);
+	color: var(--TextOnPrimary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.1rem;
+}
+
+.AdContent {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 0;
+}
+
+.AdContent strong {
+	font-size: 0.88rem;
+	color: var(--TextPrimary);
+}
+
+.AdContent span {
+	font-size: 0.76rem;
+	color: var(--TextSecondary);
+}
+
+.HeroSection {
+	position: relative;
+	width: 100%;
+	padding: 6.6rem 1.25rem;
+	background:
+		radial-gradient(circle at 15% 25%, rgba(20, 184, 166, 0.25), transparent 45%),
+		linear-gradient(135deg, var(--PrimaryDark) 0%, var(--PrimaryColor) 55%, var(--AccentColor) 100%);
+	box-shadow: var(--ShadowHero);
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.HeroDoodles {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	color: rgba(255, 255, 255, 0.16);
+}
+
+.HeroDoodle {
+	position: absolute;
+	display: block;
+}
+
+.HeroDoodle svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+.HeroDoodlePill1 {
+	width: 68px;
+	height: 36px;
+	top: 16%;
+	right: 5%;
+	transform: rotate(-18deg);
+}
+
+.HeroDoodleCrescent1 {
+	width: 46px;
+	height: 46px;
+	bottom: 18%;
+	right: 11%;
+	transform: rotate(14deg);
+}
+
+.HeroDoodleBottle1 {
+	width: 48px;
+	height: 64px;
+	top: 48%;
+	right: 2.5%;
+	transform: rotate(10deg);
+}
+
+.HeroDoodleCapsule1 {
+	width: 62px;
+	height: 62px;
+	top: 18%;
+	left: 6%;
+	transform: rotate(12deg);
+}
+
+.HeroDoodleCrescent2 {
+	width: 42px;
+	height: 42px;
+	bottom: 20%;
+	left: 10%;
+	transform: rotate(-45deg);
+}
+
+.HeroDoodlePill2 {
+	width: 52px;
+	height: 52px;
+	top: 52%;
+	left: 3%;
+	transform: rotate(-8deg);
+}
+
+.HeroBox {
+	position: relative;
+	z-index: 1;
+	max-width: 920px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 0.65rem;
+}
+
+.HeroTitle {
+	margin: 0;
+	color: var(--TextOnPrimary);
+	font-size: clamp(1.5rem, 3vw, 2.25rem);
+	font-weight: 800;
+	line-height: 1.25;
+}
+
+.HeroSubtitle {
+	margin: 0 0 0.5rem;
+	color: rgba(255, 255, 255, 0.88);
+	font-size: 0.98rem;
+}
+
+.HeroSearchForm {
+	width: 100%;
+	max-width: 660px;
+	display: flex;
+	align-items: center;
+	background-color: var(--SurfaceColor);
+	border-radius: calc(0.5rem + 50px);
+	padding: 0.5rem;
+	box-shadow: var(--ShadowMd);
+}
+
+.HeroSearchInput {
+	flex: 1;
+	border: none;
+	outline: none;
+	background: transparent;
+	color: var(--TextPrimary);
+	font-size: 0.95rem;
+	padding: 0.75rem;
+	min-width: 0;
+}
+
+.HeroSearchInput::placeholder {
+	color: var(--TextMuted);
+}
+
+.HeroSearchBtn {
+	flex: 0 0 44px;
+	height: 44px;
+	border: none;
+	border-radius: 50px;
+	background-color: var(--PrimaryLight);
+	color: var(--TextOnPrimary);
+	font-size: 1rem;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.HeroSearchBtn:hover {
+	background-color: var(--PrimaryDark);
+	transform: scale(1.04);
+}
+
+.PharmaciesSection {
+	max-width: 1240px;
+	margin: 15px 70px;
+	padding: 1.5rem 0 22px;
+}
+
+.PharmaciesHeader {
+	display: flex;
+	align-items: center;
+	font-family: 'Segoe UI', Tahoma, sans-serif;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 26px;
+	padding: 22px 26px;
+	background: var(--SurfaceColor);
+	border: 1px solid var(--BorderColor);
+	border-radius: 16px;
+	box-shadow: var(--ShadowMd);
+	cursor: text;
+}
+
+.PharmaciesTitle {
+	margin: 0;
+	color: var(--PrimaryDark);
+	font-size: 1.45rem;
+	font-weight: 800;
+	letter-spacing: -0.5px;
+}
+
+.PharmaciesSubtitle {
+	margin: 6px 0 0;
+	color: var(--PrimaryDark);
+	font-size: 0.9rem;
+	line-height: 1.6;
+}
+
+.PharmaciesCount {
+	min-width: 52px;
+	height: 52px;
+	padding: 0 15px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 14px;
+	background: var(--BackgroundColor);
+	color: var(--PrimaryDark);
+	border: 1px solid #ccefe8;
+	font-size: 1.2rem;
+	font-weight: 800;
+}
+
+.PharmaciesGrid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-rows: 1fr;
+	align-items: stretch;
+	gap: 20px;
+	justify-content: center;
+	align-items: center;
+	margin: auto;
+}
+
+.PharmacyCard {
+	height: 100%;
+	background-color: var(--SurfaceColor);
+	border: 1px solid var(--BorderColor);
+	border-radius: 10px;
+	padding: 20px;
+	transition: 0.2s;
+}
+
+.PharmacyCard:hover {
+	border-color: var(--AccentColor);
+}
+
+
+.PharmacyCardHeader {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+
+.PharmacyName {
+	margin: 0;
+	color: var(--AccentColor);
+	font-size: 1.4rem;
+	font-weight: 800;
+	line-height: 1.55;
+}
+
+.PharmacyBadge {
+	flex-shrink: 0;
+	padding: 6px 10px;
+	border-radius: 8px;
+	font-size: 0.72rem;
+	font-weight: 750;
+	white-space: nowrap;
+	border: 1px solid transparent;
+}
+
+.DeliveryAvailable {
+	background: var(--PrimarySoft);
+	color: var(--AccentColor);
+	border-color: var(--BorderLight);
+}
+
+.DeliveryUnavailable,
+.PharmacyBtnDisabled {
+	background: var(--WarningSoft) !important;
+	color: var(--WarningColor) !important;
+	border-color: var(--DangerSoft) !important;
+	cursor: text;
+}
+
+.PharmacyArea {
+	padding: 10px;
+	display: flex;
+	gap: 10px;
+}
+
+.PharmacyArea i {
+	color: var(--PrimaryColor);
+	opacity: 0.8;
+	transform: translateY(2.5px);
+}
+
+.PharmacyArea span {
+	color: var(--PrimaryDark);
+	font-family: sans-serif;
+	font-size: 0.9rem;
+	font-weight: 600;
+	opacity: 0.8;
+}
+
+.PharmacyActions {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.PharmacyActions:has(.PharmacyBtnWhatsApp) {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.PharmacyActions .PharmacyBtn {
+	padding: 10px;
+	background-color: #14b8a6;
+	border-radius: 5px;
+	text-decoration: none;
+	border: 1px solid;
+	display: flex;
+	flex-direction: row;
+	text-align: center;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	color: var(--PrimaryColor);
+	transition: 0.2s;
+}
+
+.PharmacyActions .PharmacyBtn:nth-child(1) {
+	background-color: var(--PrimaryColor);
+	color: var(--SurfaceColor);
+	border: 2px solid var(--PrimaryColor);
+	filter: contrast(1.5);
+}
+
+.PharmacyActions .PharmacyBtnMap {
+	grid-column: 1 / -1;
+	opacity: 0.8;
+	background-color: var(--PrimarySoft);
+}
+
+.PharmacyActions .PharmacyBtn:hover {
+	transform: translateY(-1px);
+	filter: contrast(1);
+}
+
+.PharmacyActions .PharmacyBtnWhatsApp {
+	background-color: var(--SuccessColor);
+	color: var(--SurfaceColor);
+	border: 2px solid var(--SuccessColor);
+}
+
+.PharmacyActions .PharmacyBtnWhatsApp:hover {
+	border-color: #ffffff0a;
+}
+
+.EmergencySection {
+	width: 95vw;
+	margin: auto;
+	padding: 10px 22px 10px 50px;
+	transform: translateX(-10px);
+}
+
+.EmergencyHeader {
+	width: 99%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	margin: 0 auto 20px;
+	padding: 22px 26px;
+	background: var(--SurfaceColor);
+	border: 1px solid var(--PrimarySoft);
+	border-right: 5px solid var(--AccentColor);
+	border-radius: 16px;
+	box-shadow: var(--ShadowMd);
+	font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.EmergencyTitle {
+	margin: 0;
+	color: var(--PrimaryColor);
+	font-size: 1.45rem;
+	font-weight: 800;
+}
+
+.EmergencySubtitle {
+	margin: 6px 0 0;
+	color: var(--TextSecondary);
+	font-size: 0.9rem;
+}
+
+.EmergencyBadge {
+	padding: 8px 14px;
+	border-radius: 999px;
+	opacity: 0.7;
+	border: 1px solid var(--PrimaryColor);
+	background: var(--PrimarySoft);
+	color: var(--PrimaryDark);
+	font-size: 0.85rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.EmergencyGrid {
+	margin: auto;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+	width: 99%;
+}
+
+.EmergencyCard {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 20px;
+	background: var(--SurfaceColor);
+	border: 1px solid var(--BorderLight);
+	border-radius: 14px;
+	box-shadow: var(--ShadowSm);
+	font-family: 'Segoe UI', Tahoma, sans-serif;
+	transition: 0.2s;
+}
+
+.EmergencyCard:hover {
+	border-color: var(--AccentColor);
+}
+
+.EmergencyIcon {
+	flex: 0 0 54px;
+	height: 54px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.4rem;
+	background: var(--DangerSoft);
+	color: var(--DangerColor);
+}
+
+.EmergencyIconPrimary {
+	background: var(--PrimarySoft);
+	color: var(--PrimaryColor);
+}
+
+.EmergencyInfo {
+	flex: 1;
+	min-width: 0;
+}
+
+.EmergencyCardTitle {
+	margin: 0;
+	color: var(--TextPrimary);
+	font-size: 1.08rem;
+	font-weight: 800;
+}
+
+.EmergencyCardDesc {
+	margin: 6px 0 14px;
+	color: var(--TextSecondary);
+	font-size: 0.88rem;
+	line-height: 1.5;
+}
+
+.EmergencyCallBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 16px;
+	border-radius: 10px;
+	text-decoration: none;
+	font-size: 0.9rem;
+	font-weight: 700;
+	background: var(--PrimarySoft);
+	color: var(--PrimaryDark);
+	border: 1px solid var(--BorderColor);
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.EmergencyCallBtn:hover {
+	transform: translateY(-2px);
+	opacity: 0.92;
+}
+
+.EmergencyNote {
+	margin-top: 15px;
+	padding: 14px 18px;
+	border-radius: 12px;
+	background: var(--WarningSoft);
+	border: 1px solid #fde68a;
+	color: var(--WarningColor);
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-family: 'Segoe UI', Tahoma, sans-serif;
+	font-size: 0.9rem;
+	line-height: 1.6;
+}
+
+.EmergencyNote p {
+	margin: 0;
+}
+
+.AboutSection {
+	background: var(--SurfaceColor);
+	border-top: 1px solid var(--BorderLight);
+	padding: 0px 0px;
+	font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+.AboutContainer {
+	max-width: 1240px;
+	margin: 0 auto;
+}
+
+.AboutIntro {
+	text-align: center;
+	max-width: 760px;
+	margin: 0 auto 38px;
+}
+
+.AboutTitle {
+	color: var(--PrimaryDark);
+	font-size: 1.6rem;
+	font-weight: 800;
+}
+
+.AboutSubtitle {
+	margin: 0 10px 14px;
+	color: var(--AccentColor);
+	font-size: 0.95rem;
+	font-weight: 600;
+}
+
+.AboutDescription {
+	margin: 0;
+	color: var(--TextSecondary);
+	font-size: 0.98rem;
+	line-height: 1.8;
+}
+
+.AboutFeaturesGrid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	margin: 20px;
+}
+
+.AboutFeatureCard {
+	padding: 25px 20px;
+	background: var(--BackgroundColor);
+	border: 1px solid var(--BorderLight);
+	border-radius: 14px;
+	text-align: center;
+	box-shadow: var(--ShadowSm);
+}
+
+.AboutFeatureIcon {
+	width: 52px;
+	height: 52px;
+	margin: 0 auto 14px;
+	border-radius: 12px;
+	background: var(--PrimarySoft);
+	color: var(--PrimaryColor);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 1.3rem;
+}
+
+.AboutFeatureTitle {
+	margin: 0 0 8px;
+	color: var(--TextPrimary);
+	font-size: 1.05rem;
+	font-weight: 800;
+}
+
+.AboutFeatureText {
+	margin: 0;
+	color: var(--TextSecondary);
+	font-size: 0.88rem;
+	line-height: 1.6;
+}
+
+.SiteFooter {
+	border-top: 1px solid var(--BorderLight);
+	text-align: center;
+	color: var(--TextMuted);
+	font-size: 0.88rem;
+	font-weight: 600;
+	padding: 0px;
+}
+
+.Developer {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	width: fit-content;
+	max-width: 100%;
+	margin: 12px auto;
+	padding: 5px 10px;
+	background: linear-gradient(135deg, var(--PrimaryDark), var(--PrimaryColor));
+	font-size: 1.1rem;
+	font-weight: 600;
+	letter-spacing: 0.3px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 50px;
+	box-shadow: 0 6px 20px rgba(24, 35, 59, 0.25);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	cursor: pointer;
+	text-decoration: none;
+	color: #fff;
+	user-select: none;
+}
+
+.Developer:hover {
+	transform: translateY(-3px);
+	text-decoration: underline;
+	box-shadow: 0 10px 25px rgba(24, 35, 59, 0.35);
+}
+
+.Developer img {
+	display: block;
+	width: 50px;
+	height: 50px;
+	flex-shrink: 0;
+	object-fit: cover;
+	object-position: top;
+	border-radius: 50%;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+@media (max-width: 1100px) {
+	nav>span {
+		transform: translate(-10px, 0px) scale(0.8);
+	}
+
+	.Buttons {
+		display: none;
+	}
+
+	.PharmaciesGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.AdsTrack {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.AdsTrack .AdCard:nth-last-child(1) {
+		width: 202%;
+	}
+
+	.EmergencyHeader {
+		width: 97.5%;
+	}
+
+	.EmergencyGrid {
+		width: 97.5%;
+	}
+}
+
+@media (max-width: 768px) {
+	body {
+		padding-top: 72px;
+	}
+
+	nav {
+		max-height: 68px;
+	}
+
+	nav>span {
+		flex: 2;
+		height: 40px;
+		transform: translateY(-10px) scale(0.7);
+	}
+
+	nav>span svg {
+		transform: translate(15px, 0px);
+	}
+
+	.Links {
+		justify-content: space-around;
+		gap: 4px;
+		min-width: 0;
+	}
+
+	.Links a {
+		width: auto;
+		min-width: 0;
+		height: 46px;
+		padding: 5px 8px;
+		gap: 3px;
+		transform: none;
+		color: var(--PrimaryColor);
+		transform: translateY(5px);
+	}
+
+	.Links a i {
+		font-size: 1.15rem;
+		transform: translateY(-5px);
+	}
+
+	.Links a:hover i {
+		transform: translateY(-5px);
+	}
+
+	.Link.Active i,
+	.Link[aria-current="page"] i {
+		color: var(--TextOnPrimary);
+		transform: translateY(7px);
+	}
+
+	.Link.Active:hover {
+		color: transparent;
+		transform: scale(1.08);
+	}
+
+	.Link.Active:hover i {
+		color: var(--TextOnPrimary);
+		transform: translateY(7px);
+		box-shadow: var(--ShadowHero);
+	}
+
+	.AdsTrack .AdCard:nth-last-child(1) {
+		width: 203%;
+	}
+
+	.HeroSection {
+		padding: 5rem 1rem;
+	}
+
+	.HeroTitle {
+		font-size: clamp(1.45rem, 4vw, 2rem);
+	}
+
+	.PharmaciesGrid {
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+
+	.PharmaciesHeader,
+	.EmergencyHeader {
+		padding: 18px 25px;
+		gap: 12px;
+	}
+
+	.PharmacyCard {
+		padding: 16px;
+	}
+
+	.PharmacyCardHeader {
+		flex-wrap: wrap;
+	}
+
+	.PharmacyName {
+		font-size: 1.15rem;
+	}
+
+	.EmergencyGrid {
+		grid-template-columns: 1fr;
+	}
+
+	.AboutFeaturesGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		padding: 0 10px;
+		gap: 10px;
+	}
+
+	.AboutFeatureCard:nth-last-child(1) {
+		width: 203%;
+		padding: 10px 0 15px;
+	}
+
+	.AboutIntro {
+		margin-bottom: 0px;
+	}
+
+	.Developer {
+		margin-top: -15px;
+	}
+}
+
+@media (max-width: 560px) {
+	body {
+		padding-top: 64px;
+	}
+
+	nav {
+		min-height: 62px;
+		padding: 6px 8px;
+		gap: 4px;
+	}
+
+	nav>span {
+		flex: 2;
+		height: 40px;
+		transform: translateY(-25px) scale(0.7);
+	}
+
+	nav>span svg {
+		transform: translate(15px, 7px) scale(0.7);
+	}
+
+	.Links {
+		flex: 8;
+		gap: 5px;
+	}
+
+	.Links a {
+		flex: 1 1 0;
+		height: 44px;
+		padding: 4px 2px;
+		font-size: 0;
+		border-radius: 8px;
+	}
+
+	.Links a i {
+		font-size: 1.2rem;
+		transform: translateY(5px);
+	}
+
+	.Links a:hover i {
+		transform: translateY(5px);
+	}
+
+	.AdsSection,
+	.PharmaciesSection,
+	.EmergencySection,
+	.AboutContainer {
+		width: calc(100% - 24px);
+	}
+
+	.AdsSection {
+		margin: 12px auto;
+		padding: 10px;
+	}
+
+	.AdsTrack {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+
+	.AdCard {
+		padding: 10px;
+		gap: 10px;
+		width: 100%;
+	}
+
+	.AdsTrack .AdCard:nth-last-child(1) {
+		width: 100%;
+	}
+
+	.AdIcon {
+		flex-basis: 38px;
+		height: 38px;
+	}
+
+	.AdContent strong {
+		font-size: 0.82rem;
+		line-height: 1.45;
+	}
+
+	.AdContent span {
+		font-size: 0.72rem;
+	}
+
+	.HeroSection {
+		padding: 3.6rem 14px;
+	}
+
+	.HeroBox {
+		gap: 0.55rem;
+	}
+
+	.HeroTitle {
+		font-size: 1.45rem;
+		line-height: 1.45;
+	}
+
+	.HeroSubtitle {
+		font-size: 0.82rem;
+		line-height: 1.5;
+	}
+
+	.HeroSearchForm {
+		padding: 4px;
+	}
+
+	.HeroSearchInput {
+		padding: 10px 8px;
+		font-size: 0.85rem;
+	}
+
+	.HeroSearchBtn {
+		flex-basis: 40px;
+		height: 40px;
+	}
+
+	.PharmaciesSection {
+		margin: 12px auto;
+		padding-top: 8px;
+	}
+
+	.PharmaciesHeader,
+	.EmergencyHeader {
+		padding: 14px;
+		margin-bottom: 14px;
+		border-radius: 12px;
+	}
+
+	.PharmaciesTitle,
+	.EmergencyTitle {
+		font-size: 1.08rem;
+		line-height: 1.5;
+	}
+
+	.PharmaciesSubtitle,
+	.EmergencySubtitle {
+		font-size: 0.78rem;
+		line-height: 1.5;
+	}
+
+	.PharmaciesCount {
+		min-width: 42px;
+		height: 42px;
+		padding-inline: 10px;
+		font-size: 1rem;
+	}
+
+	.PharmaciesGrid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	.PharmacyCard {
+		padding: 14px;
+		border-radius: 12px;
+	}
+
+	.PharmacyCard:hover,
+	.EmergencyCard:hover {
+		transform: none;
+	}
+
+	.PharmacyName {
+		font-size: 1.08rem;
+		overflow-wrap: anywhere;
+	}
+
+	.PharmacyBadge {
+		white-space: normal;
+		font-size: 0.68rem;
+		padding: 5px 8px;
+	}
+
+	.PharmacyArea {
+		padding: 8px 2px;
+		font-size: 0.84rem;
+	}
+
+	.PharmacyArea span {
+		overflow-wrap: anywhere;
+	}
+
+	.PharmacyActions,
+	.PharmacyActions:has(.PharmacyBtnWhatsApp) {
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+
+	.PharmacyActions .PharmacyBtn {
+		min-height: 42px;
+		width: 100%;
+		padding: 9px 6px;
+		gap: 6px;
+		font-size: 0.82rem;
+	}
+
+	.PharmacyActions .PharmacyBtnMap {
+		grid-column: 1 / -1;
+	}
+
+	.EmergencySection {
+		padding: 8px 0;
+		margin: auto;
+		transform: translateX(2.25px);
+	}
+
+	.EmergencyBadge {
+		white-space: normal;
+		text-align: center;
+		font-size: 0.72rem;
+		padding: 6px 9px;
+	}
+
+	.EmergencyGrid {
+		grid-template-columns: 1fr;
+	}
+
+	.EmergencyCard {
+		padding: 14px;
+		gap: 12px;
+	}
+
+	.EmergencyIcon {
+		flex-basis: 44px;
+		height: 44px;
+		font-size: 1.15rem;
+	}
+
+	.EmergencyCardTitle {
+		font-size: 0.98rem;
+		line-height: 1.5;
+	}
+
+	.EmergencyCardDesc {
+		font-size: 0.82rem;
+		line-height: 1.6;
+		margin-bottom: 10px;
+	}
+
+	.EmergencyCallBtn {
+		min-height: 40px;
+		padding: 8px 12px;
+		font-size: 0.82rem;
+	}
+
+	.EmergencyNote {
+		padding: 12px;
+		font-size: 0.8rem;
+		align-items: flex-start;
+	}
+
+	.AboutSection {
+		padding: 5px 0 16px;
+	}
+
+	.AboutTitle {
+		font-size: 1.35rem;
+	}
+
+	.AboutSubtitle {
+		font-size: 0.82rem;
+	}
+
+	.AboutDescription {
+		font-size: 0.88rem;
+		line-height: 1.8;
+		padding-inline: 4px;
+	}
+
+	.AboutFeaturesGrid {
+		grid-template-columns: 1fr;
+		gap: 10px;
+		margin: 14px 0;
+	}
+
+	.AboutFeatureCard {
+		padding: 15px 14px;
+	}
+
+	.AboutFeatureCard:nth-last-child(1) {
+		width: 100%;
+		padding: 10px 0 15px;
+	}
+
+	.AboutFeatureText {
+		font-size: 0.83rem;
+	}
+
+	.Developer {
+		gap: 10px;
+		font-size: 0.9rem;
+		padding: 5px 12px;
+		margin-top: 10px;
+	}
+
+	.Developer img {
+		width: 42px;
+		height: 42px;
+	}
+
+	.SiteFooter {
+		font-size: 0.78rem;
+		line-height: 1.6;
+		padding: 12px;
+	}
+}

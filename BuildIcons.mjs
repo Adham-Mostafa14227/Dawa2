@@ -12,21 +12,41 @@ if (!SourcePath) {
 	process.exit(1);
 }
 
-// لون الخلفية (تقدر تعدله حسب الرغبة)
-const BackgroundColor = { r: 24, g: 35, b: 59, alpha: 1 };
-
 const AssetsDir = "assets";
 const ResDir = "android/app/src/main/res";
 const WebDir = "www";
 
 fs.mkdirSync(AssetsDir, { recursive: true });
 
-// 1. الماستر أيكون: بنستخدم contain مع background عشان نضمن إن الصورة كاملة بدون قص وبنسبة 1:1
-const MasterIcon = await sharp(SourcePath)
-	.resize(1024, 1024, { 
-		fit: "contain", 
-		background: BackgroundColor 
-	})
+function CreateGradientSvg(Width, Height) {
+	return Buffer.from(
+		`<svg width="${Width}" height="${Height}" viewBox="0 0 ${Width} ${Height}" xmlns="http://www.w3.org/2000/svg">` +
+		`<defs>` +
+		`<linearGradient id="BgGradient" x1="0%" y1="0%" x2="100%" y2="100%">` +
+		`<stop offset="0%" stop-color="#FFFFFF" />` +
+		`<stop offset="100%" stop-color="#F0FDFA" />` +
+		`</linearGradient>` +
+		`</defs>` +
+		`<rect width="${Width}" height="${Height}" fill="url(#BgGradient)" />` +
+		`</svg>`
+	);
+}
+
+async function BuildGradientBackground(Width, Height) {
+	return sharp(CreateGradientSvg(Width, Height))
+		.png()
+		.toBuffer();
+}
+
+const Gradient1024 = await BuildGradientBackground(1024, 1024);
+
+const SourceForeground = await sharp(SourcePath)
+	.resize(860, 860, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+	.png()
+	.toBuffer();
+
+const MasterIcon = await sharp(Gradient1024)
+	.composite([{ input: SourceForeground, gravity: "center" }])
 	.png()
 	.toBuffer();
 
@@ -44,18 +64,22 @@ for (const Item of AndroidDensities) {
 	const TargetDir = path.join(ResDir, Item.Folder);
 	fs.mkdirSync(TargetDir, { recursive: true });
 
-	// أيقونة اللانشر العادية: استخدام contain بدلاً من cover مع خلفية
-	await sharp(MasterIcon)
-		.resize(Item.Size, Item.Size, { 
-			fit: "contain", 
-			background: BackgroundColor 
-		})
+	const LauncherBg = await BuildGradientBackground(Item.Size, Item.Size);
+	const LauncherIcon = await sharp(MasterIcon)
+		.resize(Item.Size, Item.Size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+		.png()
+		.toBuffer();
+
+	await sharp(LauncherBg)
+		.composite([{ input: LauncherIcon, gravity: "center" }])
 		.png()
 		.toFile(path.join(TargetDir, "ic_launcher.png"));
 
-	// الأيقونة الدائرية: تصغير بنسبة بسيطة (padding ~85%) عشان الصورة ما تتقصش عند حواف الدائرة
 	const InnerSize = Math.round(Item.Size * 0.85);
-	const Padding = Math.round((Item.Size - InnerSize) / 2);
+	const RoundIcon = await sharp(MasterIcon)
+		.resize(InnerSize, InnerSize, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+		.png()
+		.toBuffer();
 
 	const CircleMask = Buffer.from(
 		`<svg width="${Item.Size}" height="${Item.Size}" viewBox="0 0 ${Item.Size} ${Item.Size}" xmlns="http://www.w3.org/2000/svg">` +
@@ -63,39 +87,15 @@ for (const Item of AndroidDensities) {
 		`</svg>`
 	);
 
-	// عمل Resize بـ contain مع إبقاء الصورة كاملة داخل الدائرة
-	const RoundContent = await sharp(MasterIcon)
-		.resize(InnerSize, InnerSize, { 
-			fit: "contain", 
-			background: BackgroundColor 
-		})
-		.png()
-		.toBuffer();
-
-	// وضع الصورة داخل خلفية دائرية مع Padding مناسب عشان ولا جزء يتقص
-	await sharp({
-		create: {
-			width: Item.Size,
-			height: Item.Size,
-			channels: 4,
-			background: BackgroundColor
-		}
-	})
-		.composite([{ input: RoundContent, left: Padding, top: Padding }])
+	await sharp(LauncherBg)
+		.composite([{ input: RoundIcon, gravity: "center" }])
 		.composite([{ input: CircleMask, blend: "dest-in" }])
 		.png()
 		.toFile(path.join(TargetDir, "ic_launcher_round.png"));
 
-	// Foreground للأيقونة التكيفية (Adaptive Icon)
-	// الـ foreground في أندرويد يفضل يكون واخد حوالي 66% من الحجم عشان ما يتقصش جوة الـ Safe Zone
 	const FgSize = Math.round(Item.Foreground * 0.66);
-	const FgPadding = Math.round((Item.Foreground - FgSize) / 2);
-
-	const FgContent = await sharp(MasterIcon)
-		.resize(FgSize, FgSize, { 
-			fit: "contain", 
-			background: { r: 0, g: 0, b: 0, alpha: 0 } 
-		})
+	const FgIcon = await sharp(MasterIcon)
+		.resize(FgSize, FgSize, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
 		.png()
 		.toBuffer();
 
@@ -107,7 +107,7 @@ for (const Item of AndroidDensities) {
 			background: { r: 0, g: 0, b: 0, alpha: 0 }
 		}
 	})
-		.composite([{ input: FgContent, left: FgPadding, top: FgPadding }])
+		.composite([{ input: FgIcon, gravity: "center" }])
 		.png()
 		.toFile(path.join(TargetDir, "ic_launcher_foreground.png"));
 }
@@ -121,12 +121,8 @@ const SplashSizes = [
 	{ Folder: "drawable-port-xxxhdpi", Width: 1440, Height: 2560 }
 ];
 
-// أيقونة السكرين (Splash): contain مع حجم مناسب
 const SplashIcon = await sharp(MasterIcon)
-	.resize(256, 256, { 
-		fit: "contain", 
-		background: { r: 0, g: 0, b: 0, alpha: 0 } 
-	})
+	.resize(256, 256, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
 	.png()
 	.toBuffer();
 
@@ -134,14 +130,9 @@ for (const Splash of SplashSizes) {
 	const TargetDir = path.join(ResDir, Splash.Folder);
 	fs.mkdirSync(TargetDir, { recursive: true });
 
-	await sharp({
-		create: {
-			width: Splash.Width,
-			height: Splash.Height,
-			channels: 4,
-			background: BackgroundColor
-		}
-	})
+	const SplashBg = await BuildGradientBackground(Splash.Width, Splash.Height);
+
+	await sharp(SplashBg)
 		.composite([{ input: SplashIcon, gravity: "center" }])
 		.png()
 		.toFile(path.join(TargetDir, "splash.png"));
@@ -156,14 +147,17 @@ if (fs.existsSync(WebDir)) {
 	];
 
 	for (const Item of WebTargets) {
-		await sharp(MasterIcon)
-			.resize(Item.Size, Item.Size, { 
-				fit: "contain", 
-				background: BackgroundColor 
-			})
+		const WebBg = await BuildGradientBackground(Item.Size, Item.Size);
+		const WebIcon = await sharp(MasterIcon)
+			.resize(Item.Size, Item.Size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+			.png()
+			.toBuffer();
+
+		await sharp(WebBg)
+			.composite([{ input: WebIcon, gravity: "center" }])
 			.png()
 			.toFile(path.join(WebDir, Item.Name));
 	}
 }
 
-console.log("All icons and splash assets generated successfully without cropping.");
+console.log("All icons and gradient splash assets generated successfully.");

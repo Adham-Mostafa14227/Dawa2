@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" 
+     viewBox="0 0 1024 1024" 
+     width="1024" 
+     height="1024" 
+     class="LogoSquare" 
+     style="border-radius: 0; overflow: hidden;">
+
+  <defs>
+    <linearGradient id="BgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F0FDFA" />
+    </linearGradient>
+
+    <linearGradient id="LogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#BgGradient)" />
+
+  <g transform="translate(152 152) scale(7.2)">
+    <path d="M50 4 C27 4 10 22 10 44 C10 70 50 96 50 96 S90 70 90 44 C90 22 73 4 50 4Z" fill="url(#LogoGradient)" />
+
+    <g transform="translate(50 43) rotate(-45)">
+      <rect x="-20" y="-10" width="40" height="20" rx="10" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M0 -10 H-10 A10 10 0 0 0 -10 10 H0 Z" fill="#14B8A6" />
+    </g>
+  </g>
+</svg>
